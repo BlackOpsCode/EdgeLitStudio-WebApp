@@ -21,11 +21,14 @@
         <nav class="footer-links" aria-label="Footer navigation">
           <a href="./about.html">About</a>
           <a href="/#products">Products</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms of Use</a>
+          <a href="./privacy.html">Privacy Policy</a>
           <a href="./contact.html">Contact</a>
         </nav>
-        <span class="footer-copy">© <span data-year>2026</span> EdgeLit Studio</span>
+        <div class="footer-meta">
+          <span class="footer-copy">© <span data-year>2026</span> EdgeLit Studio</span>
+          <span class="footer-credit">Website developed by <strong>BlackOpsCode</strong></span>
+        </div>
       </div>
       <a class="footer-wordmark" href="/" aria-label="EdgeLit Studio home">EdgeLit <span class="footer-wordmark-studio">Studio</span></a>
     </footer>`;

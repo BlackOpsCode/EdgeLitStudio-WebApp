@@ -1691,3 +1691,239 @@ h3 { font-size: 20px; font-weight: 720; line-height: 1.25; }
     text-align: center;
   }
 }
+
+
+/* Small, visible studio credit paired with the copyright in the shared footer. */
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.footer-credit {
+  color: #77727f;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+.footer-credit strong {
+  color: #c9c3d1;
+  font-weight: 650;
+  transition: color .16s ease;
+}
+.footer-credit:hover strong { color: var(--accent); }
+@media (max-width: 760px) {
+  .footer-meta { align-items: flex-start; gap: 7px; }
+  .footer-credit { font-size: 11px; }
+}
+
+/* Contact channels and the mail-draft controls. */
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 28px;
+  color: #fff !important;
+  font-weight: 650;
+  text-decoration: none;
+}
+.contact-brand-icon {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
+.whatsapp-icon { fill: #35d879; }
+.facebook-icon { fill: #6f9fff; }
+.contact-card a[data-contact="phone"],
+.contact-card a[data-contact="email"] {
+  display: inline-block;
+  color: #fff;
+  font-weight: 600;
+}
+.optional-label {
+  color: var(--subtle);
+  font-size: 12px;
+  font-weight: 450;
+}
+.form-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.form-actions .button { min-width: 180px; }
+@media (max-width: 520px) {
+  .form-actions { flex-direction: column; align-items: stretch; }
+  .form-actions .button { width: 100%; }
+}
+
+
+/* Product image preview: native dialog + the existing image file, no canvas work. */
+.product-image {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+  text-align: inherit;
+}
+.product-image:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.product-info {
+  justify-content: flex-end;
+}
+.product-info .product-action {
+  width: 100%;
+}
+.product-lightbox {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 1440px);
+  max-width: none;
+  max-height: 92dvh;
+  height: auto;
+  margin: auto;
+  padding: clamp(14px, 2vw, 26px);
+  overflow: visible;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 16px;
+  background: #09090d;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(8px) scale(.985);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.product-lightbox[open] {
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.product-lightbox::backdrop {
+  background: rgba(0,0,0,.88);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+.product-lightbox[open]::backdrop { opacity: 1; }
+.product-lightbox-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(92dvh - 52px);
+  object-fit: contain;
+  border-radius: 8px;
+}
+.product-lightbox-close {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: rgba(9,9,13,.82);
+  color: #fff;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.product-lightbox-close:hover {
+  border-color: rgba(255,63,174,.75);
+  background: rgba(255,63,174,.18);
+  transform: rotate(4deg);
+}
+.product-lightbox-close svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-lightbox, .product-lightbox::backdrop, .product-lightbox-close { transition: none; }
+}
+@media (max-width: 520px) {
+  .product-lightbox { width: 96vw; padding: 9px; border-radius: 12px; }
+  .product-lightbox-image { max-height: 88dvh; }
+  .product-lightbox-close { top: 5px; right: 5px; width: 38px; height: 38px; }
+}
+
+
+/* Product identification appears once per card, beside its enquiry action. */
+.product-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.product-number {
+  display: inline-block;
+  margin: 0;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: .09em;
+  line-height: 1.2;
+}
+.product-info .product-action {
+  width: auto;
+  flex: 0 0 auto;
+}
+@media (max-width: 680px) {
+  .product-info {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 3px 3px;
+  }
+  .product-number { font-size: 10px; letter-spacing: .07em; }
+  .product-info .product-action { width: auto; min-height: 35px; padding-inline: 12px; }
+}
+
+/* Mobile hero: keep the copy layered over the photograph while shifting
+   the crop toward the family portrait and illuminated acrylic plaque. */
+@media (max-width: 680px) {
+  .hero-banner {
+    display: flex;
+    align-items: flex-end;
+    height: clamp(680px, 88svh, 820px);
+    min-height: 680px;
+    max-height: 820px;
+    padding-top: 0;
+  }
+  .hero-banner-image {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 80% 48%;
+  }
+  .hero-banner-overlay {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(0deg, rgba(5,5,7,.94) 0%, rgba(5,5,7,.78) 34%, rgba(5,5,7,.28) 61%, rgba(5,5,7,.12) 100%),
+      linear-gradient(90deg, rgba(5,5,7,.30) 0%, rgba(5,5,7,.04) 100%);
+  }
+  .hero-banner-inner {
+    width: 100%;
+    padding: 38px 22px 42px;
+  }
+  .hero-banner .eyebrow { margin-bottom: 16px; }
+  .hero-banner h1 { margin-bottom: 17px; font-size: clamp(40px, 10.5vw, 54px); }
+  .hero-banner-description { margin-bottom: 23px; }
+}
