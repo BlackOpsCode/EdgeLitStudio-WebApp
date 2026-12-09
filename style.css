@@ -1927,3 +1927,11 @@ h3 { font-size: 20px; font-weight: 720; line-height: 1.25; }
   .hero-banner h1 { margin-bottom: 17px; font-size: clamp(40px, 10.5vw, 54px); }
   .hero-banner-description { margin-bottom: 23px; }
 }
+
+/* Product gallery is rendered from products.json. */
+.product-grid-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 18px 0;
+  color: var(--muted, #aaa);
+}
